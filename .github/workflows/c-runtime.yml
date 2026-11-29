@@ -1,0 +1,31 @@
+name: C Competition Engine CI
+
+on:
+  pull_request:
+    paths:
+      - "runtime-c/**"
+      - ".github/workflows/c-runtime.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "runtime-c/**"
+      - ".github/workflows/c-runtime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S runtime-c -B build/runtime-c -DCMAKE_BUILD_TYPE=Release
+      - name: Build with warnings as errors
+        run: cmake --build build/runtime-c --parallel 2
+      - name: Run contract tests
+        run: ctest --test-dir build/runtime-c --output-on-failure
