@@ -1,11 +1,15 @@
 # Bootcamp HQ
 
-All **65 divisions** enroll here for:
+All **65 divisions** enroll here for curriculum tracks:
 
 1. **Token training** — budgets, curriculum packing  
 2. **Tokenizer training** — domain vocab, safety markers  
 3. **Model weight training** — checkpoint policy, eval-before-promote (no silent overwrites)  
-4. **Benchmark training** — golden sets, regression gates (ties to C competition engine fairness)
+4. **Benchmark training** — golden sets, regression gates (ties to C competition fairness)
+
+Full per-division goals and courses: [docs/DIVISIONS.md](../../docs/DIVISIONS.md)  
+Bot courses: [docs/BOT_TRAINING.md](../../docs/BOT_TRAINING.md)  
+Merged goals: [docs/TRAINING_GOALS.md](../../docs/TRAINING_GOALS.md)
 
 ## Run
 

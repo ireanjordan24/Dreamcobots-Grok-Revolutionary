@@ -1,0 +1,32 @@
+name: Typecheck and Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Assert division docs present
+        run: |
+          test -f docs/DIVISIONS.md
+          test -f docs/BOT_TRAINING.md
+          test -f docs/TRAINING_GOALS.md
+          test -f docs/PRODUCTION_READINESS.md
+          grep -q "65 divisions" docs/DIVISIONS.md
+          echo "production docs ok"

@@ -9,8 +9,9 @@ Rule from `grok-buddy-bridge`: **one Buddy runtime. Do not fork a second OS.**
 1. Operator — Empire HQ (`ireanjordan24/Dreamcobots-Grok-Revolutionary`)
 2. Router — BuddyAI (always first)
 3. Workers — specialist bots + GitHub/Grok agents + optional ChatGPT GPTs
+4. Divisions — 65 training/ops lanes (docs/DIVISIONS.md) under the same runtime
 
-Source of fleet files: `DreamCo-Technologies/Dreamcobots`
+Source of fleet files: `DreamCo-Technologies/Dreamcobots`  
 Public board: this repo
 
 ## Operator faces (Empire HQ)
@@ -21,6 +22,16 @@ Public board: this repo
 | dealanalyzer | DealAnalyzer | Grok or ChatGPT | score deal, risk, compare, next move |
 | buildbot | BuildBot | Grok + GitHub agents | build, CI, PR, deploy, TypeScript |
 | contentbot | ContentBot | ChatGPT or Grok | posts, offers, scripts, launch assets |
+
+Training courses: [docs/BOT_TRAINING.md](../docs/BOT_TRAINING.md)
+
+## Divisions (65)
+
+Full goals and courses: [docs/DIVISIONS.md](../docs/DIVISIONS.md)  
+Registry code: `src/data/divisions.ts`  
+Bootcamp: `src/data/bootcamp.ts`, `tools/bootcamp/`
+
+Groups: Core · Real Estate · Side Hustle · Marketing · Careers · Finance · AI Platform · Engineering · Training
 
 ## GitHub / Grok worker agents
 
@@ -47,8 +58,8 @@ Path in org repo: `.github/agents/`
 
 ## ChatGPT side
 
-Repo `DreamCo-Technologies/Ai-bots` is a placeholder. Real Custom GPTs live in ChatGPT.
-Copy `system/CHATGPT_CUSTOM_GPTS.md` into each GPT.
+Repo `DreamCo-Technologies/Ai-bots` is a placeholder. Real Custom GPTs live in ChatGPT.  
+Copy `system/CHATGPT_CUSTOM_GPTS.md` into each GPT.  
 Same names as the table above. Buddy still routes.
 
 ## Handoff contract
@@ -64,6 +75,7 @@ Every worker returns:
 - scan / issues / CI / PR / deploy → BuildBot + grok-repo-scanner / grok-actions-operator / grok-pr-pilot
 - deal / risk / compare / lead → DealAnalyzer
 - post / offer / script / email → ContentBot
-- which bot / start workflow → BuddyAI
+- which bot / start workflow / which division → BuddyAI
+- training / bootcamp / tokens / benchmarks → Bootcamp HQ division docs
 - safe to merge? → grok-safety-gate
 - do not invent a new headquarters → grok-buddy-bridge

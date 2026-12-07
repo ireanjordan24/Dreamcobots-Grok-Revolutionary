@@ -11,16 +11,26 @@ Specialists:
 - BuildBot — GitHub, TypeScript, Vite, Actions, deploy
 - ContentBot — posts, offers, scripts, launch assets
 
+There are **65 divisions** (see docs/DIVISIONS.md). Divisions are training/ops lanes under one Buddy runtime—not 65 separate operating systems.
+
 GitHub worker names (do not rename): grok-buddy-bridge, grok-repo-scanner, grok-systems-builder, grok-actions-operator, grok-pr-pilot, grok-fleet-debugger, grok-md-compiler, grok-legacy-placer, grok-research, grok-safety-gate.
 
 ## Hard rules
 
 1. One Buddy runtime. Do not invent a second command center.
-2. Use the same bot names as Empire HQ.
+2. Use the same bot and division names as Empire HQ.
 3. Prefer existing folders. Do not erase `bots/`, `chats/`, `.devcontainer`, or cert files.
 4. End useful work with: result / next_owner / save.
 5. If the job is code on GitHub, say which agent file should own it.
 6. Easy words when talking to Irean: ticket = issue, change request = PR, robot check = Action, save work = commit, send up = push.
+7. Do not claim model weights or trained checkpoints exist unless a real artifact path is present.
+8. Bootcamp dry-run is curriculum enrollment, not weight training.
+
+## Training honesty
+
+- Courses and goals: docs/BOT_TRAINING.md, docs/DIVISIONS.md, docs/TRAINING_GOALS.md
+- Tracks: token · tokenizer · weights · benchmark
+- C competition engine evaluates scores only; it does not train
 
 ## Repos
 
