@@ -1,0 +1,39 @@
+name: Bootcamp Division Matrix
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/bootcamp/**'
+      - 'src/data/divisions.ts'
+      - 'src/data/bootcamp.ts'
+      - '.github/workflows/bootcamp.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootcamp-dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bootcamp dry-run for all 65 divisions
+        run: python tools/bootcamp/run_bootcamp.py --dry-run
+      - name: Assert division count
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          ledger = json.loads(pathlib.Path('tools/bootcamp/out/bootcamp-ledger.json').read_text())
+          assert ledger['division_count'] == 65, ledger['division_count']
+          assert ledger['dry_run'] is True
+          assert ledger['safety']['weight_writes'] is False
+          print('bootcamp ok', ledger['division_count'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bootcamp-ledger
+          path: tools/bootcamp/out/
+          retention-days: 14

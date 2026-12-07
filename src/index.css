@@ -137,6 +137,10 @@ p {
   gap: 8px;
 }
 
+.tabBarWide {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
 .tab {
   min-height: 44px;
   border: 1px solid rgba(238, 246, 255, 0.18);
