@@ -25,7 +25,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
+          # No cache without package-lock.json
 
       - name: Install
         run: npm install
@@ -41,8 +41,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    # Continues reporting failure until Pages is enabled in Settings.
-    # Build job above remains the production compile signal.
+    # Fails until Settings → Pages → Source = GitHub Actions.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

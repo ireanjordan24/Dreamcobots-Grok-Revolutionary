@@ -18,15 +18,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
+          # No cache: npm until package-lock.json is committed (cache requires a lockfile).
       - run: npm install
       - run: npm run typecheck
       - run: npm run build
-      - name: Assert division docs present
+      - name: Assert production docs and 65-division registry
         run: |
           test -f docs/DIVISIONS.md
           test -f docs/BOT_TRAINING.md
           test -f docs/TRAINING_GOALS.md
           test -f docs/PRODUCTION_READINESS.md
           grep -q "65 divisions" docs/DIVISIONS.md
-          echo "production docs ok"
+          grep -q "Model weights generated" docs/PRODUCTION_READINESS.md
+          grep -q "No" docs/PRODUCTION_READINESS.md
+          node -e "
+            const fs = require('fs');
+            const src = fs.readFileSync('src/data/divisions.ts','utf8');
+            const countMatch = src.match(/DIVISION_COUNT\\s*=\\s*(\\d+)/);
+            const count = countMatch ? Number(countMatch[1]) : (src.match(/id:\\s*'/g) || []).length;
+            if (count !== 65) { console.error('DIVISION_COUNT expected 65, got', count); process.exit(1); }
+            console.log('divisions registry ok', count);
+          "
+          echo "production docs and registry ok"
